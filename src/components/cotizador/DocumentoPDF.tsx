@@ -316,32 +316,36 @@ export function DocumentoPDF({ quote }: Props) {
         {/* ── TOTALES ────────────────────────────────────────────────────────── */}
         <View style={s.totalsSection}>
           <View style={s.totalsBox}>
-            <View style={s.totalsInner}>
-              <View style={s.totalsRow}>
-                <Text style={s.totalsLabel}>Subtotal neto</Text>
-                <Text style={s.totalsValue}>{formatCLP(quote.subtotal_neto)}</Text>
-              </View>
-              {hasDiscount && (
-                <View style={s.discountRow}>
+            {/* Subtotal y descuento solo cuando hay descuento (si no, repetirían el neto) */}
+            {hasDiscount && (
+              <View style={s.totalsInner}>
+                <View style={s.totalsRow}>
+                  <Text style={s.totalsLabel}>Subtotal neto</Text>
+                  <Text style={s.totalsValue}>{formatCLP(quote.subtotal_neto)}</Text>
+                </View>
+                <View style={[s.discountRow, { marginBottom: 0 }]}>
                   <Text style={[s.totalsLabel, { color: '#ef4444' }]}>Descuento</Text>
                   <Text style={{ color: '#ef4444', fontSize: 8.5 }}>− {formatCLP(quote.total_descuentos)}</Text>
                 </View>
-              )}
-              <View style={s.netoRow}>
-                <Text style={s.netoText}>Neto</Text>
-                <Text style={s.netoText}>{formatCLP(quote.neto_final)}</Text>
               </View>
-              <View style={s.totalsRow}>
-                <Text style={s.totalsLabel}>IVA (19%)</Text>
-                <Text style={s.totalsValue}>{formatCLP(quote.iva_monto)}</Text>
-              </View>
-            </View>
+            )}
+            {/* Valor neto: el monto destacado de la cotización */}
             <View style={s.grandTotalBanner}>
               <View>
-                <Text style={s.grandTotalText}>Total</Text>
-                <Text style={s.grandTotalSub}>Valores en CLP</Text>
+                <Text style={s.grandTotalText}>Valor neto</Text>
+                <Text style={s.grandTotalSub}>Valores en CLP + IVA</Text>
               </View>
-              <Text style={s.grandTotalText}>{formatCLP(quote.total)}</Text>
+              <Text style={s.grandTotalText}>{formatCLP(quote.neto_final)}</Text>
+            </View>
+            <View style={s.totalsInner}>
+              <View style={s.totalsRow}>
+                <Text style={s.totalsLabel}>IVA (19%)</Text>
+                <Text style={[s.totalsValue, { color: GRAY }]}>{formatCLP(quote.iva_monto)}</Text>
+              </View>
+              <View style={s.netoRow}>
+                <Text style={s.totalsLabel}>Total con IVA</Text>
+                <Text style={[s.totalsValue, { color: GRAY }]}>{formatCLP(quote.total)}</Text>
+              </View>
             </View>
           </View>
         </View>

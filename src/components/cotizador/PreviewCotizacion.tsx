@@ -88,27 +88,32 @@ export default function PreviewCotizacion({ quote }: Props) {
       {/* Totales */}
       <div className="flex justify-end">
         <div className="w-72 space-y-2 text-sm">
-          <div className="flex justify-between text-gray-500">
-            <span>Subtotal neto</span>
-            <span>{formatCLP(quote.subtotal_neto)}</span>
-          </div>
           {quote.total_descuentos > 0 && (
-            <div className="flex justify-between text-red-500">
-              <span>Descuento</span>
-              <span>- {formatCLP(quote.total_descuentos)}</span>
-            </div>
+            <>
+              <div className="flex justify-between text-gray-500">
+                <span>Subtotal neto</span>
+                <span>{formatCLP(quote.subtotal_neto)}</span>
+              </div>
+              <div className="flex justify-between text-red-500">
+                <span>Descuento</span>
+                <span>- {formatCLP(quote.total_descuentos)}</span>
+              </div>
+            </>
           )}
-          <div className="flex justify-between font-medium border-t border-gray-200 pt-2">
-            <span>Neto</span>
-            <span>{formatCLP(quote.neto_final)}</span>
+          <div className="flex items-center justify-between rounded-lg bg-[#8B9E45] px-4 py-3 text-white">
+            <div>
+              <p className="text-lg font-bold leading-tight">Valor neto</p>
+              <p className="text-xs opacity-90">Valores en CLP + IVA</p>
+            </div>
+            <span className="text-xl font-bold">{formatCLP(quote.neto_final)}</span>
           </div>
           <div className="flex justify-between text-gray-500">
             <span>IVA (19%)</span>
             <span>{formatCLP(quote.iva_monto)}</span>
           </div>
-          <div className="flex justify-between text-lg font-bold border-t-2 border-[#8B9E45] pt-2">
-            <span>Total</span>
-            <span className="text-[#8B9E45]">{formatCLP(quote.total)}</span>
+          <div className="flex justify-between text-gray-500 border-t border-gray-200 pt-2">
+            <span>Total con IVA</span>
+            <span>{formatCLP(quote.total)}</span>
           </div>
         </div>
       </div>
